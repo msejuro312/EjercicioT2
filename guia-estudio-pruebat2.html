@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio - PruebaT2 (CiberSalud)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #1e293b; line-height: 1.7; padding: 0; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 2rem; margin-bottom: 8px; color: #0f172a; }
+  h1 small { font-size: 1rem; font-weight: 400; color: #64748b; }
+  .subtitle { color: #475569; margin-bottom: 32px; font-size: 1.05rem; }
+  h2 { font-size: 1.5rem; margin-top: 48px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 3px solid #3b82f6; color: #0f172a; }
+  h3 { font-size: 1.2rem; margin-top: 32px; margin-bottom: 12px; color: #1e293b; }
+  h4 { font-size: 1.05rem; margin-top: 24px; margin-bottom: 8px; color: #334155; }
+  p, li { margin-bottom: 10px; color: #334155; }
+  ul, ol { padding-left: 24px; margin-bottom: 16px; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; margin: 16px 0 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  pre .line-number { display: inline-block; width: 28px; text-align: right; margin-right: 16px; color: #475569; user-select: none; }
+  pre .highlight-line { background: rgba(59,130,246,0.15); display: block; margin: 0 -20px; padding: 0 20px; border-left: 3px solid #3b82f6; }
+  .tag   { color: #f472b6; }
+  .attr  { color: #a78bfa; }
+  .str   { color: #34d399; }
+  .kwd   { color: #f472b6; }
+  .cmt   { color: #64748b; font-style: italic; }
+  .num   { color: #fbbf24; }
+  .ann   { color: #60a5fa; }
+  .cls   { color: #22d3ee; }
+  .ifc   { color: #c084fc; }
+  .fn    { color: #facc15; }
+
+  .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 16px 20px; border-radius: 8px; margin: 16px 0 24px; }
+  .info-box strong { color: #1e40af; }
+  .warn-box { background: #fefce8; border-left: 4px solid #eab308; padding: 16px 20px; border-radius: 8px; margin: 16px 0 24px; }
+  .warn-box strong { color: #854d0e; }
+  .danger-box { background: #fef2f2; border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 8px; margin: 16px 0 24px; }
+  .danger-box strong { color: #991b1b; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+  tr:hover td { background: #f8fafc; }
+
+  .toc { background: white; border-radius: 12px; padding: 24px 28px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .toc h2 { margin-top: 0; border-bottom: 0; }
+  .toc ol { margin-bottom: 0; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { display: block; padding: 4px 0; }
+  .toc .sub-item { padding-left: 24px; }
+
+  .section-card { background: white; border-radius: 12px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 2px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
+  .flow-arrow { text-align: center; font-size: 1.5rem; color: #94a3b8; margin: 8px 0; }
+  .summary-step { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 16px 20px; border-radius: 8px; margin: 12px 0; }
+  .summary-step strong { color: #166534; }
+
+  .postman { background: #fdf2f8; border-left: 4px solid #ec4899; padding: 16px 20px; border-radius: 8px; margin: 16px 0 24px; }
+  .postman strong { color: #9d174d; }
+  .postman pre { background: #312e81; }
+
+  .phpmyadmin { background: #ecfdf5; border-left: 4px solid #10b981; padding: 16px 20px; border-radius: 8px; margin: 16px 0 24px; }
+  .phpmyadmin strong { color: #065f46; }
+  .phpmyadmin pre { background: #064e3b; }
+
+  @media (max-width: 640px) {
+    .container { padding: 12px; }
+    .section-card { padding: 16px; }
+  }
+
+  @media print {
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-x: visible;
+      page-break-inside: avoid;
+    }
+    code {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    th, td {
+      word-break: break-word;
+    }
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Gu&iacute;a de Estudio: PruebaT2 <small>Spring Boot + JPA + MySQL &mdash; Centro de salud CiberSalud</small></h1>
+<p class="subtitle">Reconstrucci&oacute;n del proyecto del examen <code>PruebaT2</code> (paquete <code>pe.cibertec</code>, clase <code>CiberSaludApplication</code>). Esta gu&iacute;a es el orden en el que <strong>yo</strong> debo crear cada archivo para cumplir los 3 puntos del examen, incluyendo <strong>c&oacute;mo ejecutar los INSERT en phpMyAdmin</strong> (algo que no hab&iacute;a hecho en los otros proyectos).</p>
+
+<div class="toc">
+  <h2>&Iacute;ndice de navegaci&oacute;n</h2>
+  <ol>
+    <li><a href="#intro">Introducci&oacute;n: qu&eacute; pide el examen y qu&eacute; tiene (y no) este proyecto</a></li>
+    <li><a href="#xampp">Orden para levantar XAMPP y crear la base de datos BD2_Sejuro</a></li>
+    <li><a href="#sql">El script SQL: creaci&oacute;n + INSERT en phpMyAdmin (paso a paso)</a></li>
+    <li><a href="#pom">Paso 1: pom.xml &mdash; Configuraci&oacute;n del proyecto</a></li>
+    <li><a href="#properties">Paso 2: application.properties &mdash; Configuraci&oacute;n de la aplicaci&oacute;n</a></li>
+    <li><a href="#main">Paso 3: CiberSaludApplication.java &mdash; Punto de entrada</a></li>
+    <li><a href="#entities">Paso 4: Entidades (Tipo, Paciente, Atencion)</a>
+      <ol class="sub-item">
+        <li><a href="#tipo">Tipo.java</a></li>
+        <li><a href="#paciente">Paciente.java</a></li>
+        <li><a href="#atencion">Atencion.java</a></li>
+      </ol>
+    </li>
+    <li><a href="#repos">Paso 5: Repositorios (con la consulta JOIN)</a>
+      <ol class="sub-item">
+        <li><a href="#tipo-repo">TipoRepository.java</a></li>
+        <li><a href="#paciente-repo">PacienteRepository.java</a></li>
+        <li><a href="#atencion-repo">AtencionRepository.java</a></li>
+      </ol>
+    </li>
+    <li><a href="#dto">Paso 6: DTO AtencionConsultaDTO.java</a></li>
+    <li><a href="#service">Paso 7: AtencionService.java (l&oacute;gica de negocio)</a></li>
+    <li><a href="#controllers">Paso 8: AtencionController.java (base /api/sejuro)</a></li>
+    <li><a href="#postman">Paso 9: Pruebas con Postman (los 5 endpoints)</a></li>
+    <li><a href="#p3-variantes">Paso extra: &iquest;Y si en la Pregunta 3 hubiera elegido tipo o nombre del paciente?</a></li>
+    <li><a href="#resumen">Resumen: orden de creaci&oacute;n, diferencias vs el profesor y comandos</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="intro">
+  <h2>1. Introducci&oacute;n: qu&eacute; pide el examen</h2>
+
+  <p>
+    Soy el desarrollador del centro de salud <strong>CiberSalud</strong>. Debo dise&ntilde;ar el <strong>mantenimiento de atenciones</strong>,
+    una <strong>consulta por filtro</strong> (con JOIN) y guardar todo en la base <code>BD2_Sejuro</code>. El examen tiene <strong>3 preguntas</strong>:
+  </p>
+
+  <table>
+    <tr><th>Pregunta</th><th>Qu&eacute; pide</th><th>Archivos que generan</th></tr>
+    <tr><td><strong>01</strong></td><td>Crear BD <code>BD2_Sejuro</code> con 3 tablas (tipo, paciente, atencion), insertar al menos 3 registros por tabla, guardar el script SQL en el proyecto y configurar la conexi&oacute;n.</td><td><code>script-bd.sql</code> + <code>application.properties</code></td></tr>
+    <tr><td><strong>02</strong></td><td>API REST con <code>listarAtenciones</code>, <code>obtenerAtencion</code>, <code>agregarAtencion</code> (que registra al paciente si no existe) y <code>eliminarAtencion</code> (borrado l&oacute;gico). Controller base <code>/api/sejuro</code>.</td><td>Entidades + Repos + Service + Controller</td></tr>
+    <tr><td><strong>03</strong></td><td>Consulta con <strong>JOIN</strong> filtrando por <strong>fecha de atenci&oacute;n</strong>, mostrando: n&uacute;mero, fecha, nombre del paciente, tipo de atenci&oacute;n y precio.</td><td>DTO + <code>@Query</code> con JOIN en el repository</td></tr>
+  </table>
+
+  <div class="info-box"><strong>&iquest;Qu&eacute; tiene este proyecto?</strong>
+    Web (REST), Data JPA (Hibernate), MySQL, Lombok y DevTools.
+  </div>
+  <div class="danger-box"><strong>&iquest;Qu&eacute; NO tiene (y por qu&eacute;)?</strong>
+    <ul>
+      <li><strong>Sin Spring Security:</strong> la prueba no pide seguridad de acceso en ninguno de los 3 puntos. Sin ella, <strong>NO hay que usar Basic Auth</strong> en Postman (a diferencia de ReplicaAntesT2).</li>
+      <li><strong>Sin paginaci&oacute;n:</strong> no se pide; no uso <code>Pageable</code> ni <code>Page</code>.</li>
+      <li><strong>Sin H2:</strong> solo MySQL.</li>
+      <li><strong>Sin capa de configuraci&oacute;n</strong> (SecurityConfig / Interceptor / WebConfig): no hace falta para esta prueba.</li>
+    </ul>
+  </div>
+
+  <p><strong>Arquitectura en capas (el mismo patr&oacute;n de siempre):</strong></p>
+  <pre style="font-size:0.9rem; background:#1e293b; text-align:center; padding:16px;">
+ Cliente HTTP (Postman)
+      &darr;
+ AtencionController  (base /api/sejuro)   &larr;  Capa de API
+      &darr;
+ AtencionService                          &larr;  Capa de negocio
+      &darr;
+ AtencionRepository (Tipo, Paciente)      &larr;  Capa de datos (JPA / JPQL)
+      &darr;
+ Entidades (Tipo, Paciente, Atencion)     &larr;  Modelo / Tablas BD
+      &darr;
+ MySQL (BD2_Sejuro)
+  </pre>
+
+  <p><strong>El modelo de datos (relaciones):</strong></p>
+  <pre style="font-size:0.85rem; background:#1e293b; text-align:center; padding:16px;">
+  paciente  &mdash;&mdash;1&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;M&mdash;&mdash;  atencion  &mdash;&mdash;M&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;1&mdash;&mdash;  tipo
+  (Paciente)                   (Atencion)                    (Tipo)
+
+  Frase de negocio: una atenci&oacute;n pertenece a UN paciente y usa UN tipo de atenci&oacute;n.
+  Un paciente puede tener MUCHAS atenciones; un tipo puede estar en MUCHAS atenciones.
+  </pre>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="xampp">
+  <h2>2. Orden para levantar XAMPP y crear la base de datos BD2_Sejuro</h2>
+
+  <div class="info-box"><strong>&iquest;Qu&eacute; es XAMPP?</strong> Un paquete que trae Apache (para entrar a phpMyAdmin) y MySQL (donde vivira&aacute; la base). Solo usaremos esos dos.</div>
+
+  <h3>Orden correcto, paso a paso</h3>
+  <ol>
+    <li><strong>Abre el panel de control de XAMPP</strong> (XAMPP Control Panel).</li>
+    <li>Pulsa <strong>Start</strong> en la fila de <strong>Apache</strong> y en la fila de <strong>MySQL</strong>. Ambos deben quedar en <strong>verde</strong>.</li>
+    <li><strong>Desde la misma ventana de XAMPP:</strong> pulsa el bot&oacute;n <strong>Admin</strong> de la fila de <strong>Apache</strong>. Se abre el navegador en <code>http://localhost/phpmyadmin</code>.</li>
+    <li>En phpMyAdmin, men&uacute; lateral izquierdo &rarr; pulsa <strong>"Nueva"</strong>, escribe <code>BD2_Sejuro</code> y pulsa <strong>Crear</strong>.</li>
+    <li><strong>Reci&eacute;n ahora</strong> corres el proyecto en IntelliJ (Hibernate crear&aacute; las tablas).</li>
+  </ol>
+
+  <div class="warn-box"><strong>&iquest;Por qu&eacute; la base se crea ANTES que el proyecto?</strong>
+    Con <code>spring.jpa.hibernate.ddl-auto=create</code>, Hibernate crea (o recrea) las <strong>tablas</strong> al arrancar la app,
+    pero <strong>NO crea la base de datos</strong>. La base <code>BD2_Sejuro</code> debe existir de antemano, si no la conexi&oacute;n falla con
+    <em>"Unknown database 'BD2_Sejuro'"</em>.
+  </div>
+
+  <div class="warn-box"><strong>Ojo con <code>ddl-auto=create</code>:</strong> cada vez que arranques la app, Hibernate <strong>borra y recrea las tablas</strong> (los datos se pierden). Por eso los INSERT se hacen <strong>despu&eacute;s</strong> de arrancar la app (ver secci&oacute;n 3).</div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="sql">
+  <h2>3. El script SQL: creaci&oacute;n + INSERT en phpMyAdmin (paso a paso)</h2>
+
+  <div class="info-box"><strong>&iquest;Para qu&eacute; sirve el script <code>script-bd.sql</code>?</strong>
+    <ul>
+      <li>Es un <strong>entregable del examen</strong> (Pregunta 01: "Guardar el script SQL en un archivo dentro del proyecto").</li>
+      <li>En la pr&aacute;ctica <strong>sirve para poblar los datos</strong>: la API solo gestiona atenciones, pero NO tiene endpoints para crear <code>tipo</code> ni <code>paciente</code>. Sin esos datos cargados, <code>agregarAtencion</code> no tiene a qu&eacute; referirse y la consulta JOIN no devuelve nada.</li>
+    </ul>
+    El script crea la base, las tablas y los registros de prueba. Lo que ejecutamos "a mano" en phpMyAdmin son sobre todo los <strong>INSERT</strong>.
+  </div>
+
+  <h3>3.1. El contenido del script</h3>
+  <p><strong><code>script-bd.sql</code> (tal como est&aacute; en el proyecto):</strong></p>
+  <pre>
+<span class="cmt">-- =====================================================</span>
+<span class="cmt">-- CiberSalud - Script de creaci&oacute;n de la base de datos</span>
+<span class="cmt">-- Base de datos: BD2_Sejuro</span>
+<span class="cmt">-- =====================================================</span>
+
+<span class="kwd">CREATE DATABASE IF NOT EXISTS</span> BD2_Sejuro;
+<span class="kwd">USE</span> BD2_Sejuro;
+
+<span class="cmt">-- Tabla: tipo</span>
+<span class="kwd">CREATE TABLE IF NOT EXISTS</span> tipo (
+    cod_tipo            <span class="kwd">INT PRIMARY KEY AUTO_INCREMENT</span>,
+    nom_tipo_atencion   <span class="kwd">VARCHAR</span>(<span class="num">100</span>) <span class="kwd">NOT NULL</span>,
+    precio              <span class="kwd">DECIMAL</span>(<span class="num">10</span>, <span class="num">2</span>) <span class="kwd">NOT NULL</span>
+);
+
+<span class="cmt">-- Tabla: paciente</span>
+<span class="kwd">CREATE TABLE IF NOT EXISTS</span> paciente (
+    id_paciente   <span class="kwd">INT PRIMARY KEY AUTO_INCREMENT</span>,
+    nom_paciente  <span class="kwd">VARCHAR</span>(<span class="num">100</span>) <span class="kwd">NOT NULL</span>
+);
+
+<span class="cmt">-- Tabla: atencion</span>
+<span class="kwd">CREATE TABLE IF NOT EXISTS</span> atencion (
+    num_atencion     <span class="kwd">INT PRIMARY KEY AUTO_INCREMENT</span>,
+    fecha_atencion   <span class="kwd">DATE NOT NULL</span>,
+    id_paciente      <span class="kwd">INT NOT NULL</span>,
+    cod_tipo         <span class="kwd">INT NOT NULL</span>,
+    estado           <span class="kwd">CHAR</span>(<span class="num">1</span>) <span class="kwd">NOT NULL</span>,
+    <span class="kwd">FOREIGN KEY</span> (id_paciente) <span class="kwd">REFERENCES</span> paciente (id_paciente),
+    <span class="kwd">FOREIGN KEY</span> (cod_tipo)    <span class="kwd">REFERENCES</span> tipo (cod_tipo)
+);
+
+<span class="cmt">-- Datos de prueba: tipo</span>
+<span class="kwd">INSERT INTO</span> tipo (nom_tipo_atencion, precio) <span class="kwd">VALUES</span>
+(<span class="str">'Consulta General'</span>, <span class="num">60.00</span>),
+(<span class="str">'Emergencia'</span>, <span class="num">150.00</span>),
+(<span class="str">'Odontologia'</span>, <span class="num">80.00</span>);
+
+<span class="cmt">-- Datos de prueba: paciente</span>
+<span class="kwd">INSERT INTO</span> paciente (nom_paciente) <span class="kwd">VALUES</span>
+(<span class="str">'Juan Perez'</span>),
+(<span class="str">'Maria Gomez'</span>),
+(<span class="str">'Carlos Ruiz'</span>);
+
+<span class="cmt">-- Datos de prueba: atencion ('A' = activo, 'I' = inactivo)</span>
+<span class="kwd">INSERT INTO</span> atencion (fecha_atencion, id_paciente, cod_tipo, estado) <span class="kwd">VALUES</span>
+(<span class="str">'2026-08-01'</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="str">'A'</span>),
+(<span class="str">'2026-08-02'</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="str">'A'</span>),
+(<span class="str">'2026-08-03'</span>, <span class="num">3</span>, <span class="num">3</span>, <span class="str">'I'</span>);</pre>
+
+  <h3>3.2. &iquest;C&oacute;mo ejecuto los INSERT en phpMyAdmin? (paso a paso)</h3>
+
+  <div class="phpmyadmin">
+    <strong>Recordatorio importante del orden:</strong> primero creas la base vac&iacute;a, luego corres la app (Hibernate crea las tablas) y <strong>despu&eacute;s</strong> ejecutas los INSERT.
+    <br><br>
+    Con <code>ddl-auto=create</code>, si haces los INSERT y luego reinicias la app, <strong>los datos se borran</strong> y hay que volver a insertarlos. Mientras est&eacute;s probando en Postman, evita reiniciar la app.
+  </div>
+
+  <h4>Paso 1: Aseg&uacute;rate de que Apache y MySQL est&aacute;n en verde en XAMPP</h4>
+  <p>Si no lo est&aacute;n, pulsa Start en ambos.</p>
+
+  <h4>Paso 2: Entra a phpMyAdmin</h4>
+  <p>Bot&oacute;n <strong>Admin</strong> de Apache en XAMPP, o escribe <code>http://localhost/phpmyadmin</code> en el navegador.</p>
+
+  <h4>Paso 3: Selecciona la base de datos BD2_Sejuro</h4>
+  <p>En el men&uacute; lateral <strong>izquierdo</strong> pulsa sobre <code>BD2_Sejuro</code> (no sobre "Nueva"). Al seleccionarla, el panel derecho muestra las tablas que ya cre&oacute; Hibernate (tipo, paciente, atencion).</p>
+
+  <h4>Paso 4: Abre la pesta&ntilde;a "SQL"</h4>
+  <p>En la parte superior del panel derecho hay una barra de pesta&ntilde;as: <strong>Buscar, Consultar, SQL, Exportar, ...</strong>. Pulsa <strong>SQL</strong>. Se abre un cuadro de texto grande.</p>
+
+  <h4>Paso 5: Pega SOLO los INSERT (no el CREATE DATABASE ni CREATE TABLE)</h4>
+  <p>
+    Como Hibernate ya cre&oacute; las tablas, no vuelvas a crear nada. Copia desde <code>INSERT INTO tipo</code> hasta el &uacute;ltimo <code>;</code> y p&eacute;galo en el cuadro. Debe verse as&iacute;:
+  </p>
+  <pre>
+INSERT INTO tipo (nom_tipo_atencion, precio) VALUES
+('Consulta General', 60.00),
+('Emergencia', 150.00),
+('Odontologia', 80.00);
+
+INSERT INTO paciente (nom_paciente) VALUES
+('Juan Perez'),
+('Maria Gomez'),
+('Carlos Ruiz');
+
+INSERT INTO atencion (fecha_atencion, id_paciente, cod_tipo, estado) VALUES
+('2026-08-01', 1, 1, 'A'),
+('2026-08-02', 2, 2, 'A'),
+('2026-08-03', 3, 3, 'I');</pre>
+
+  <h4>Paso 6: Pulsa el bot&oacute;n "Continuar"</h4>
+  <p>Est&aacute; en la esquina inferior derecha del cuadro. Si todo sali&oacute; bien ver&aacute;s un mensaje verde: <em>"3 filas insertadas"</em> (por cada tabla).</p>
+
+  <h4>Paso 7: Verifica los datos</h4>
+  <p>En el men&uacute; lateral izquierdo, sobre la base <code>BD2_Sejuro</code>, aparecen las tablas. Pulsa sobre <code>tipo</code> (o <code>paciente</code> / <code>atencion</code>) y despu&eacute;s en la pesta&ntilde;a <strong>Examinar</strong> para ver las filas cargadas.</p>
+
+  <div class="warn-box"><strong>&iquest;Por qu&eacute; el orden de los INSERT importa?</strong>
+    La tabla <code>atencion</code> tiene <strong>llaves for&aacute;neas</strong> hacia <code>paciente</code> y <code>tipo</code>.
+    Por eso <strong>primero</strong> se insertan <code>tipo</code> y <code>paciente</code>, y <strong>al final</strong> <code>atencion</code>.
+    Si intentas insertar una atenci&oacute;n con un <code>id_paciente</code> o <code>cod_tipo</code> que no existe, MySQL rechaza la fila (violaci&oacute;n de FK).
+  </div>
+
+  <div class="info-box"><strong>Otra forma (alternativa):</strong> si NO creaste la base a mano, puedes ejecutar el script completo desde
+    la pesta&ntilde;a <strong>SQL</strong> de la pesta&ntilde;a principal de phpMyAdmin (sin seleccionar ninguna base). Pero recuerda:
+    al correr la app con <code>ddl-auto=create</code> las tablas se recrean igual, as&iacute; que lo m&aacute;s limpio es: base vac&iacute;a &rarr; app crea tablas &rarr; INSERTs.</div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="pom">
+  <h2>4. Paso 1: pom.xml &mdash; Configuraci&oacute;n del proyecto</h2>
+
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Archivo de configuraci&oacute;n de Maven. Define dependencias, versi&oacute;n y c&oacute;mo se compila.</div>
+
+  <p><strong>Mi c&oacute;digo:</strong></p>
+  <pre>
+<span class="cmt">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;groupId&gt;pe.cibertec&lt;/groupId&gt;
+    &lt;artifactId&gt;PruebaT2&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+
+<span class="cmt">    &lt;!--Heredamos config de Spring Boot (no declaramos versiones de las starters)--&gt;</span>
+    &lt;parent&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        &lt;version&gt;4.0.7&lt;/version&gt;
+    &lt;/parent&gt;
+
+    &lt;properties&gt;
+        &lt;maven.compiler.source&gt;24&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;24&lt;/maven.compiler.target&gt;
+        &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+<span class="cmt">        &lt;!--Servicios web--&gt;</span>
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+
+<span class="cmt">        &lt;!--JPA--&gt;</span>
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+
+<span class="cmt">        &lt;!--Lombok--&gt;</span>
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+            &lt;optional&gt;true&lt;/optional&gt;
+        &lt;/dependency&gt;
+
+<span class="cmt">        &lt;!--Dev Tools--&gt;</span>
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-devtools&lt;/artifactId&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+
+<span class="cmt">        &lt;!--MySQL--&gt;</span>
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.3.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+            &lt;/plugin&gt;
+            <span class="cmt">&lt;!--Necesario para que Lombok funcione con JDK 24 al compilar con Maven--&gt;</span>
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+                &lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;
+                &lt;configuration&gt;
+                    &lt;annotationProcessorPaths&gt;
+                        &lt;path&gt;
+                            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+                            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+                        &lt;/path&gt;
+                    &lt;/annotationProcessorPaths&gt;
+                &lt;/configuration&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;</pre>
+
+  <h4>Dependencias y para qu&eacute; sirven</h4>
+  <table>
+    <tr><th>Dependencia</th><th>&iquest;Para qu&eacute; sirve?</th></tr>
+    <tr><td><code>spring-boot-starter-web</code></td><td>Controladores REST + Tomcat + Jackson (JSON).</td></tr>
+    <tr><td><code>spring-boot-starter-data-jpa</code></td><td>Hibernate + JPA para mapear objetos a tablas.</td></tr>
+    <tr><td><code>lombok</code> (optional)</td><td>Genera getters/setters/constructores con <code>@Data</code>.</td></tr>
+    <tr><td><code>spring-boot-devtools</code> (runtime)</td><td>Recarga autom&aacute;tica al modificar c&oacute;digo.</td></tr>
+    <tr><td><code>mysql-connector-j</code> 8.3.0 (runtime)</td><td>Conector JDBC de MySQL.</td></tr>
+  </table>
+
+  <div class="warn-box"><strong>No est&aacute; Spring Security</strong> (a diferencia de ReplicaAntesT2). La prueba no lo pide y as&iacute; no habr&aacute; que usar Basic Auth en Postman.</div>
+  <div class="info-box"><strong>Nota:</strong> el bloque <code>maven-compiler-plugin</code> con <code>annotationProcessorPaths</code> hace falta para que Lombok genere c&oacute;digo al compilar desde Maven con JDK 24. En IntelliJ normalmente no hace falta, pero no estorba.</div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="properties">
+  <h2>5. Paso 2: application.properties &mdash; Configuraci&oacute;n de la aplicaci&oacute;n</h2>
+
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Archivo que Spring Boot lee al iniciar: puerto, conexi&oacute;n a la BD y comportamiento de JPA/Hibernate.</div>
+
+  <p><strong>Mi c&oacute;digo:</strong></p>
+  <pre>
+<span class="cmt">#puerto del servidor</span>
+<span class="attr">server.port</span>=8080
+
+<span class="cmt">#Configuraci&oacute;n de MYSQL</span>
+<span class="attr">spring.datasource.url</span>=jdbc:mysql://localhost:3306/BD2_Sejuro?useSSL=false&amp;serverTimezone=America/Lima
+<span class="attr">spring.datasource.username</span>=root
+<span class="attr">spring.datasource.password</span>=
+
+<span class="cmt">#configuraciones del JPA</span>
+<span class="attr">spring.jpa.hibernate.ddl-auto</span>=create
+<span class="attr">spring.jpa.show-sql</span>=true
+<span class="attr">spring.jpa.properties.hibernate.format_sql</span>=true
+<span class="attr">spring.jpa.database-platform</span>=org.hibernate.dialect.MySQLDialect
+
+<span class="cmt">#Configuraci&oacute;n JPA / Hibernate avanzados</span>
+<span class="attr">spring.jpa.properties.hibernate.jdbc.batch_size</span>=10
+<span class="attr">spring.jpa.properties.hibernate.order_inserts</span>=true
+<span class="attr">spring.jpa.properties.hibernate.order_updates</span>=true
+<span class="attr">spring.jpa.properties.hibernate.generate_statistics</span>=true
+<span class="attr">spring.jpa.properties.hibernate.cache.use_query_cache</span>=true
+<span class="attr">spring.jpa.properties.hibernate.cache.use_second_level_cache</span>=true
+<span class="attr">spring.jpa.properties.hibernate.cache.region.factory_class</span>=org.hibernate.cache.internal.NoCachingRegionFactory</pre>
+
+  <h4>Claves a entender</h4>
+  <ul>
+    <li><code>server.port=8080</code> &rarr; Tomcat escucha en el puerto <strong>8080</strong>. URL base de Postman: <code>http://localhost:8080</code>.</li>
+    <li><code>jdbc:mysql://localhost:3306/BD2_Sejuro</code> &rarr; MySQL en <strong>3306</strong> (el default de XAMPP) y base <code>BD2_Sejuro</code>. <strong>La base debe existir antes de arrancar</strong>.</li>
+    <li><code>serverTimezone=America/Lima</code> &rarr; zona horaria (ojo: forma correcta es <code>serverTimezone</code>, no <code>serverTimeZone</code>).</li>
+    <li><code>ddl-auto=create</code> &rarr; Hibernate crea las tablas al iniciar. <strong>Borra los datos al reiniciar</strong>: por eso los INSERT se hacen despu&eacute;s de arrancar.</li>
+    <li><code>show-sql=true</code> + <code>format_sql=true</code> &rarr; muestra el SQL en consola, indentado.</li>
+    <li><code>MySQLDialect</code> &rarr; dialecto SQL para MySQL.</li>
+    <li><code>batch_size=10</code> + <code>order_inserts/order_updates</code> &rarr; batching (optimizaci&oacute;n; aqu&iacute; no hay inserciones por lote, pero se mantiene por fidelidad al patr&oacute;n del profesor).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="main">
+  <h2>6. Paso 3: CiberSaludApplication.java &mdash; Punto de entrada</h2>
+
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Clase principal que arranca Spring Boot. Se escribe a mano (proyecto Maven "pelado", sin Spring Initializr).</div>
+
+  <pre>
+<span class="kwd">package</span> pe.cibertec;
+
+<span class="kwd">import</span> org.springframework.boot.SpringApplication;
+<span class="kwd">import</span> org.springframework.boot.autoconfigure.SpringBootApplication;
+
+<span class="ann">@SpringBootApplication</span>
+<span class="kwd">public class</span> <span class="cls">CiberSaludApplication</span> {
+    <span class="kwd">public static void</span> <span class="fn">main</span>(String[] args){
+        SpringApplication.<span class="fn">run</span>(CiberSaludApplication.class, args);
+    }
+}</pre>
+
+  <table>
+    <tr><th>Elemento</th><th>&iquest;Qu&eacute; hace?</th></tr>
+    <tr><td><code>@SpringBootApplication</code></td><td>Atajo de <code>@Configuration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code>.</td></tr>
+    <tr><td><code>SpringApplication.run(...)</code></td><td>Arranca Spring Boot: crea el contexto, inicia Tomcat, conecta MySQL, escanea componentes.</td></tr>
+  </table>
+
+  <div class="warn-box"><strong>Importante:</strong> la clase principal est&aacute; en <code>pe.cibertec</code>. El <em>component scan</em> busca controladores, servicios y repositorios en ese paquete y subpaquetes
+    (<code>pe.cibertec.entities</code>, <code>pe.cibertec.repository</code>, <code>pe.cibertec.service</code>, <code>pe.cibertec.controllers</code>, <code>pe.cibertec.dto</code>).
+    Todo debe estar DENTRO de <code>pe.cibertec</code>.</div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="entities">
+  <h2>7. Paso 4: Entidades &mdash; Modelo de datos y relaciones</h2>
+
+  <p>Las entidades son clases Java que representan <strong>tablas</strong>. Aqu&iacute; vemos 3 entidades, dos de ellas conectadas a <code>Atencion</code> por <code>@ManyToOne</code>.</p>
+
+  <pre style="font-size:0.85rem; background:#1e293b; text-align:center; padding:16px;">
+   paciente  &mdash;&mdash;1&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;M&mdash;&mdash;  atencion  &mdash;&mdash;M&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;1&mdash;&mdash;  tipo
+   (Paciente)                   (Atencion)                    (Tipo)
+
+   tabla  paciente:  id_paciente | nom_paciente
+   tabla  tipo:      cod_tipo    | nom_tipo_atencion | precio
+   tabla  atencion:  num_atencion | fecha_atencion | id_paciente (FK) | cod_tipo (FK) | estado
+  </pre>
+
+  <div class="info-box"><strong>&iquest;Los nombres de las columnas coinciden con los del examen?</strong>
+    S&iacute;. Uso <code>@Table(name = ...)</code> para que la clase <code>Atencion</code> map&eacute; a la tabla <code>atencion</code>, etc.
+    Adem&aacute;s, Hibernate convierte autom&aacute;ticamente los nombres camelCase a snake_case: el campo <code>codTipo</code> &rarr; columna <code>cod_tipo</code>,
+    <code>fechaAtencion</code> &rarr; <code>fecha_atencion</code>, <code>nomTipoAtencion</code> &rarr; <code>nom_tipo_atencion</code>, <code>idPaciente</code> &rarr; <code>id_paciente</code>.
+  </div>
+
+  <h3 id="tipo">7.1. Tipo.java</h3>
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Tipos de atenci&oacute;n del centro (consulta, emergencia, odontolog&iacute;a...) con su precio.</div>
+  <pre>
+<span class="kwd">package</span> pe.cibertec.entities;
+
+<span class="kwd">import</span> jakarta.persistence.*;
+<span class="kwd">import</span> lombok.Data;
+
+<span class="ann">@Data</span>
+<span class="ann">@Entity</span>
+<span class="ann">@Table</span>(name = <span class="str">"tipo"</span>)
+<span class="kwd">public class</span> <span class="cls">Tipo</span> {
+
+    <span class="ann">@Id</span>
+    <span class="ann">@GeneratedValue</span>(strategy = GenerationType.<span class="fn">IDENTITY</span>)
+    <span class="kwd">private</span> Integer codTipo;
+    <span class="kwd">private</span> String nomTipoAtencion;
+    <span class="kwd">private</span> Double precio;
+
+}</pre>
+
+  <h3 id="paciente">7.2. Paciente.java</h3>
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Pacientes del centro (solo id y nombre, como pide el examen).</div>
+  <pre>
+<span class="kwd">package</span> pe.cibertec.entities;
+
+<span class="kwd">import</span> jakarta.persistence.*;
+<span class="kwd">import</span> lombok.Data;
+
+<span class="ann">@Data</span>
+<span class="ann">@Entity</span>
+<span class="ann">@Table</span>(name = <span class="str">"paciente"</span>)
+<span class="kwd">public class</span> <span class="cls">Paciente</span> {
+
+    <span class="ann">@Id</span>
+    <span class="ann">@GeneratedValue</span>(strategy = GenerationType.<span class="fn">IDENTITY</span>)
+    <span class="kwd">private</span> Integer idPaciente;
+    <span class="kwd">private</span> String nomPaciente;
+
+}</pre>
+
+  <h3 id="atencion">7.3. Atencion.java</h3>
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> La tabla central. Cada atenci&oacute;n <strong>pertenece a un paciente</strong> (<code>@ManyToOne</code>) y <strong>usa un tipo</strong> (<code>@ManyToOne</code>). Lleva fecha y estado.</div>
+  <pre>
+<span class="kwd">package</span> pe.cibertec.entities;
+
+<span class="kwd">import</span> jakarta.persistence.*;
+<span class="kwd">import</span> lombok.Data;
+
+<span class="kwd">import</span> java.time.LocalDate;
+
+<span class="ann">@Data</span>
+<span class="ann">@Entity</span>
+<span class="ann">@Table</span>(name = <span class="str">"atencion"</span>)
+<span class="kwd">public class</span> <span class="cls">Atencion</span> {
+
+    <span class="ann">@Id</span>
+    <span class="ann">@GeneratedValue</span>(strategy = GenerationType.<span class="fn">IDENTITY</span>)
+    <span class="kwd">private</span> Integer numAtencion;
+    <span class="kwd">private</span> LocalDate fechaAtencion;
+
+    <span class="ann">@ManyToOne</span>
+    <span class="ann">@JoinColumn</span>(name = <span class="str">"id_paciente"</span>)
+    <span class="kwd">private</span> Paciente paciente;
+
+    <span class="ann">@ManyToOne</span>
+    <span class="ann">@JoinColumn</span>(name = <span class="str">"cod_tipo"</span>)
+    <span class="kwd">private</span> Tipo tipo;
+
+    <span class="cmt">//'A' = activo, 'I' = inactivo (borrado l&oacute;gico)</span>
+    <span class="kwd">private</span> String estado;
+
+}</pre>
+
+  <table>
+    <tr><th>Elemento</th><th>&iquest;Qu&eacute; hace?</th></tr>
+    <tr><td><code>@Id</code> + <code>@GeneratedValue(IDENTITY)</code></td><td>Clave primaria autogenerada por MySQL (<code>AUTO_INCREMENT</code>).</td></tr>
+    <tr><td><code>LocalDate fechaAtencion</code></td><td>Fecha sin hora (tipo <code>DATE</code> en MySQL). Es el criterio de la consulta de la Pregunta 03.</td></tr>
+    <tr><td><code>@ManyToOne</code> sobre <code>Paciente</code></td><td>"Muchas atenciones pertenecen a un paciente". Crea la FK <code>id_paciente</code>.</td></tr>
+    <tr><td><code>@ManyToOne</code> sobre <code>Tipo</code></td><td>"Muchas atenciones usan un tipo". Crea la FK <code>cod_tipo</code>.</td></tr>
+    <tr><td><code>@JoinColumn(name = "...")</code></td><td>Define el nombre exacto de la columna de la llave for&aacute;nea (coincide con el examen).</td></tr>
+    <tr><td><code>String estado</code></td><td><code>'A'</code> = activo, <code>'I'</code> = inactivo. El borrado l&oacute;gico solo cambia este valor.</td></tr>
+  </table>
+
+  <div class="info-box"><strong>Recuerda:</strong> en una relaci&oacute;n <code>@ManyToOne</code> no hace falta <code>mappedBy</code> ni <code>cascade</code>. El lado <code>@ManyToOne</code> es el <strong>due&ntilde;o</strong>: aqu&iacute; se guardan las llaves for&aacute;neas.</div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="repos">
+  <h2>8. Paso 5: Repositorios &mdash; Acceso a datos</h2>
+
+  <p>Interfaces que Spring Data JPA implementa solo. Tres repositorios: <code>Tipo</code>, <code>Paciente</code> (simples) y <code>Atencion</code> (con la consulta JOIN de la Pregunta 03).</p>
+
+  <h3 id="tipo-repo">8.1. TipoRepository.java</h3>
+  <pre>
+<span class="kwd">package</span> pe.cibertec.repository;
+
+<span class="kwd">import</span> org.springframework.data.jpa.repository.JpaRepository;
+<span class="kwd">import</span> pe.cibertec.entities.Tipo;
+
+<span class="kwd">public interface</span> <span class="ifc">TipoRepository</span> <span class="kwd">extends</span> <span class="ifc">JpaRepository</span>&lt;Tipo, Integer&gt; {
+}</pre>
+
+  <h3 id="paciente-repo">8.2. PacienteRepository.java</h3>
+  <pre>
+<span class="kwd">package</span> pe.cibertec.repository;
+
+<span class="kwd">import</span> org.springframework.data.jpa.repository.JpaRepository;
+<span class="kwd">import</span> pe.cibertec.entities.Paciente;
+
+<span class="kwd">public interface</span> <span class="ifc">PacienteRepository</span> <span class="kwd">extends</span> <span class="ifc">JpaRepository</span>&lt;Paciente, Integer&gt; {
+}</pre>
+
+  <h3 id="atencion-repo">8.3. AtencionRepository.java</h3>
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Acceso a atenciones + la <strong>consulta con JOIN</strong> de la Pregunta 03 (filtra por fecha y devuelve un DTO con datos de las 3 tablas).</div>
+  <pre>
+<span class="kwd">package</span> pe.cibertec.repository;
+
+<span class="kwd">import</span> org.springframework.data.jpa.repository.JpaRepository;
+<span class="kwd">import</span> org.springframework.data.jpa.repository.Query;
+<span class="kwd">import</span> org.springframework.data.repository.query.Param;
+<span class="kwd">import</span> pe.cibertec.dto.AtencionConsultaDTO;
+<span class="kwd">import</span> pe.cibertec.entities.Atencion;
+
+<span class="kwd">import</span> java.time.LocalDate;
+<span class="kwd">import</span> java.util.List;
+
+<span class="kwd">public interface</span> <span class="ifc">AtencionRepository</span> <span class="kwd">extends</span> <span class="ifc">JpaRepository</span>&lt;Atencion, Integer&gt; {
+
+    <span class="ann">@Query</span>(<span class="str">"SELECT new pe.cibertec.dto.AtencionConsultaDTO(a.numAtencion, a.fechaAtencion, p.nomPaciente, t.nomTipoAtencion, t.precio) "</span> +
+            <span class="str">"FROM Atencion a JOIN a.paciente p JOIN a.tipo t "</span> +
+            <span class="str">"WHERE a.fechaAtencion = :fecha"</span>)
+    List&lt;AtencionConsultaDTO&gt; <span class="fn">consultarPorFecha</span>(<span class="ann">@Param</span>(<span class="str">"fecha"</span>) LocalDate fecha);
+}</pre>
+
+  <h4>&iquest;C&oacute;mo funciona el JOIN?</h4>
+  <ul>
+    <li><code>FROM Atencion a JOIN a.paciente p JOIN a.tipo t</code> &rarr; en JPQL se "navega" por las relaciones: <code>a.paciente</code> y <code>a.tipo</code>. El <code>JOIN</code> une la tabla atencion con paciente y tipo usando sus llaves for&aacute;neas.</li>
+    <li><code>SELECT new ...AtencionConsultaDTO(...)</code> &rarr; <strong>constructor expression</strong>: cada fila del resultado se convierte directamente en un objeto <code>AtencionConsultaDTO</code> con los campos: n&uacute;mero, fecha, nombre del paciente, tipo de atenci&oacute;n y precio.</li>
+    <li><code>WHERE a.fechaAtencion = :fecha</code> &rarr; el filtro por <strong>fecha de atenci&oacute;n</strong> (el criterio elegido). <code>:fecha</code> se conecta con <code>@Param("fecha")</code>.</li>
+  </ul>
+  <div class="info-box"><strong>JPQL vs SQL:</strong> JPQL consulta <em>clases y atributos</em> (<code>Atencion a</code>, <code>t.nomTipoAtencion</code>); SQL consulta <em>tablas y columnas</em>. Hibernate lo traduce.</div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="dto">
+  <h2>9. Paso 6: DTO AtencionConsultaDTO.java</h2>
+
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Un DTO (Data Transfer Object) define exactamente qu&eacute; devuelve la consulta, sin exponer entidades completas. Necesita <code>@AllArgsConstructor</code> para que funcione el <code>SELECT new ...</code> del JPQL.</div>
+
+  <pre>
+<span class="kwd">package</span> pe.cibertec.dto;
+
+<span class="kwd">import</span> lombok.AllArgsConstructor;
+<span class="kwd">import</span> lombok.Data;
+<span class="kwd">import</span> lombok.NoArgsConstructor;
+
+<span class="kwd">import</span> java.time.LocalDate;
+
+<span class="ann">@Data</span>
+<span class="ann">@AllArgsConstructor</span>
+<span class="ann">@NoArgsConstructor</span>
+<span class="kwd">public class</span> <span class="cls">AtencionConsultaDTO</span> {
+
+    <span class="kwd">private</span> Integer numAtencion;
+    <span class="kwd">private</span> LocalDate fechaAtencion;
+    <span class="kwd">private</span> String nomPaciente;
+    <span class="kwd">private</span> String nomTipoAtencion;
+    <span class="kwd">private</span> Double precio;
+
+}</pre>
+
+  <table>
+    <tr><th>Anotaci&oacute;n</th><th>&iquest;Qu&eacute; hace?</th></tr>
+    <tr><td><code>@Data</code></td><td>Genera getters, setters, <code>toString</code>, etc.</td></tr>
+    <tr><td><code>@AllArgsConstructor</code></td><td>Genera el constructor con los 5 campos. <strong>Obligatorio</strong> para que <code>SELECT new pe.cibertec.dto.AtencionConsultaDTO(...)</code> funcione.</td></tr>
+    <tr><td><code>@NoArgsConstructor</code></td><td>Genera el constructor vac&iacute;o (lo pide Jackson para serializar).</td></tr>
+  </table>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="service">
+  <h2>10. Paso 7: AtencionService.java &mdash; L&oacute;gica de negocio</h2>
+
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Toda la l&oacute;gica de la Pregunta 02: listar, obtener, agregar (con la regla del paciente) y el borrado l&oacute;gico.</div>
+
+  <pre>
+<span class="kwd">package</span> pe.cibertec.service;
+
+<span class="kwd">import</span> jakarta.transaction.Transactional;
+<span class="kwd">import</span> org.springframework.stereotype.Service;
+<span class="kwd">import</span> pe.cibertec.dto.AtencionConsultaDTO;
+<span class="kwd">import</span> pe.cibertec.entities.Atencion;
+<span class="kwd">import</span> pe.cibertec.entities.Paciente;
+<span class="kwd">import</span> pe.cibertec.repository.AtencionRepository;
+<span class="kwd">import</span> pe.cibertec.repository.PacienteRepository;
+
+<span class="kwd">import</span> java.time.LocalDate;
+<span class="kwd">import</span> java.util.List;
+<span class="kwd">import</span> java.util.Optional;
+
+<span class="ann">@Service</span>
+<span class="kwd">public class</span> <span class="cls">AtencionService</span> {
+
+    <span class="kwd">private final</span> AtencionRepository atencionRepository;
+    <span class="kwd">private final</span> PacienteRepository pacienteRepository;
+
+    <span class="kwd">public</span> <span class="fn">AtencionService</span>(AtencionRepository atencionRepository, PacienteRepository pacienteRepository) {
+        <span class="kwd">this</span>.atencionRepository = atencionRepository;
+        <span class="kwd">this</span>.pacienteRepository = pacienteRepository;
+    }
+
+    <span class="cmt">//Pregunta 02: lista todas las atenciones</span>
+    <span class="kwd">public</span> List&lt;Atencion&gt; <span class="fn">listarAtenciones</span>() {
+        <span class="kwd">return</span> atencionRepository.<span class="fn">findAll</span>();
+    }
+
+    <span class="cmt">//Pregunta 02: devuelve una atenci&oacute;n por su id (Optional = puede no existir)</span>
+    <span class="kwd">public</span> Optional&lt;Atencion&gt; <span class="fn">obtenerAtencion</span>(Integer numAtencion) {
+        <span class="kwd">return</span> atencionRepository.<span class="fn">findById</span>(numAtencion);
+    }
+
+    <span class="cmt">//Pregunta 02: registra una atenci&oacute;n; valida si el paciente existe por su id, si no lo registra</span>
+    <span class="ann">@Transactional</span>
+    <span class="kwd">public</span> Atencion <span class="fn">agregarAtencion</span>(Atencion atencion) {
+        Paciente paciente = atencion.<span class="fn">getPaciente</span>();
+        <span class="kwd">if</span> (paciente != <span class="kwd">null</span>) {
+            <span class="kwd">if</span> (paciente.<span class="fn">getIdPaciente</span>() != <span class="kwd">null</span>) {
+                <span class="cmt">//validar si existe el paciente por su id</span>
+                Optional&lt;Paciente&gt; existente = pacienteRepository.<span class="fn">findById</span>(paciente.<span class="fn">getIdPaciente</span>());
+                <span class="kwd">if</span> (existente.<span class="fn">isPresent</span>()) {
+                    paciente = existente.<span class="fn">get</span>();
+                } <span class="kwd">else</span> {
+                    <span class="cmt">//en caso contrario, registrarlo (limpiar el id para que sea INSERT, no UPDATE)</span>
+                    paciente.<span class="fn">setIdPaciente</span>(<span class="kwd">null</span>);
+                    paciente = pacienteRepository.<span class="fn">save</span>(paciente);
+                }
+            } <span class="kwd">else</span> {
+                <span class="cmt">//paciente sin id: registrarlo</span>
+                paciente = pacienteRepository.<span class="fn">save</span>(paciente);
+            }
+            atencion.<span class="fn">setPaciente</span>(paciente);
+        }
+        <span class="cmt">//nueva atenci&oacute;n se registra como activa</span>
+        atencion.<span class="fn">setEstado</span>(<span class="str">"A"</span>);
+        <span class="kwd">return</span> atencionRepository.<span class="fn">save</span>(atencion);
+    }
+
+    <span class="cmt">//Pregunta 02: borrado l&oacute;gico (solo cambia el estado a 'I', no borra la fila)</span>
+    <span class="ann">@Transactional</span>
+    <span class="kwd">public</span> Optional&lt;Atencion&gt; <span class="fn">eliminarAtencion</span>(Integer numAtencion) {
+        <span class="kwd">return</span> atencionRepository.<span class="fn">findById</span>(numAtencion)
+                .<span class="fn">map</span>(atencion -&gt; {
+                    atencion.<span class="fn">setEstado</span>(<span class="str">"I"</span>);
+                    <span class="kwd">return</span> atencionRepository.<span class="fn">save</span>(atencion);
+                });
+    }
+
+    <span class="cmt">//Pregunta 03: consulta con JOIN filtrada por fecha</span>
+    <span class="kwd">public</span> List&lt;AtencionConsultaDTO&gt; <span class="fn">consultarPorFecha</span>(LocalDate fecha) {
+        <span class="kwd">return</span> atencionRepository.<span class="fn">consultarPorFecha</span>(fecha);
+    }
+
+}</pre>
+
+  <h4>La regla de <code>agregarAtencion</code> (lo m&aacute;s importante)</h4>
+  <ul>
+    <li>El JSON que llega trae un <code>paciente</code> (con su <code>idPaciente</code> y <code>nomPaciente</code>).</li>
+    <li>Si el <code>idPaciente</code> <strong>existe</strong> en BD &rarr; se usa ese paciente ya registrado.</li>
+    <li>Si el <code>idPaciente</code> <strong>no existe</strong> &rarr; <code>pacienteRepository.save(paciente)</code> lo <strong>registra</strong> (cumple la regla "en caso contrario, deber&aacute; registrarlo").</li>
+    <li>Si no llega id (paciente nuevo) &rarr; tambi&eacute;n se registra.</li>
+    <li>Finalmente la atenci&oacute;n se guarda con <code>estado = 'A'</code>.</li>
+  </ul>
+
+  <div class="info-box"><strong>Duda frecuente &mdash; &iquest;por qu&eacute; <code>@Transactional</code>?</strong>
+    Porque <code>agregarAtencion</code> y <code>eliminarAtencion</code> hacen m&aacute;s de una operaci&oacute;n (guardar paciente + guardar atenci&oacute;n, o leer + actualizar).
+    Si algo falla a mitad de camino, la transacci&oacute;n se revierte y la BD queda consistente.
+  </div>
+
+  <div class="info-box"><strong>Borrado l&oacute;gico vs f&iacute;sico:</strong>
+    Aqu&iacute; el endpoint es <code>DELETE</code> pero <strong>no borra la fila</strong>: solo cambia <code>estado</code> de <code>'A'</code> a <code>'I'</code>.
+    La fila sigue en la tabla (borrado l&oacute;gico). Por eso el m&eacute;todo usa <code>findById</code> + <code>setEstado("I")</code> + <code>save</code>, nunca <code>deleteById</code>.
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="controllers">
+  <h2>11. Paso 8: AtencionController.java &mdash; La API /api/sejuro</h2>
+
+  <div class="info-box"><strong>Prop&oacute;sito:</strong> Expone los 4 endpoints de la Pregunta 02 + el de la Pregunta 03. El examen pide que el nombre del controller sea <code>/api/sejuro</code>.</div>
+
+  <pre>
+<span class="kwd">package</span> pe.cibertec.controllers;
+
+<span class="kwd">import</span> org.springframework.format.annotation.DateTimeFormat;
+<span class="kwd">import</span> org.springframework.http.HttpStatus;
+<span class="kwd">import</span> org.springframework.http.ResponseEntity;
+<span class="kwd">import</span> org.springframework.web.bind.annotation.*;
+<span class="kwd">import</span> pe.cibertec.dto.AtencionConsultaDTO;
+<span class="kwd">import</span> pe.cibertec.entities.Atencion;
+<span class="kwd">import</span> pe.cibertec.service.AtencionService;
+
+<span class="kwd">import</span> java.time.LocalDate;
+<span class="kwd">import</span> java.util.List;
+
+<span class="ann">@RestController</span>
+<span class="ann">@RequestMapping</span>(<span class="str">"/api/sejuro"</span>)
+<span class="kwd">public class</span> <span class="cls">AtencionController</span> {
+
+    <span class="kwd">private final</span> AtencionService atencionService;
+
+    <span class="kwd">public</span> <span class="fn">AtencionController</span>(AtencionService atencionService) {
+        <span class="kwd">this</span>.atencionService = atencionService;
+    }
+
+    <span class="cmt">//Pregunta 02: listarAtenciones</span>
+    <span class="ann">@GetMapping</span>
+    <span class="kwd">public</span> List&lt;Atencion&gt; <span class="fn">listarAtenciones</span>() {
+        <span class="kwd">return</span> atencionService.<span class="fn">listarAtenciones</span>();
+    }
+
+    <span class="cmt">//Pregunta 02: obtenerAtencion por id</span>
+    <span class="ann">@GetMapping</span>(<span class="str">"/{id}"</span>)
+    <span class="kwd">public</span> ResponseEntity&lt;Atencion&gt; <span class="fn">obtenerAtencion</span>(<span class="ann">@PathVariable</span> Integer id) {
+        <span class="kwd">return</span> atencionService.<span class="fn">obtenerAtencion</span>(id)
+                .<span class="fn">map</span>(ResponseEntity::ok)
+                .<span class="fn">orElse</span>(ResponseEntity.<span class="fn">notFound</span>().<span class="fn">build</span>());
+    }
+
+    <span class="cmt">//Pregunta 02: agregarAtencion (valida/registra al paciente, estado 'A')</span>
+    <span class="ann">@PostMapping</span>
+    <span class="kwd">public</span> ResponseEntity&lt;Atencion&gt; <span class="fn">agregarAtencion</span>(<span class="ann">@RequestBody</span> Atencion atencion) {
+        Atencion registrada = atencionService.<span class="fn">agregarAtencion</span>(atencion);
+        <span class="kwd">return new</span> ResponseEntity&lt;&gt;(registrada, HttpStatus.<span class="fn">CREATED</span>);
+    }
+
+    <span class="cmt">//Pregunta 02: eliminarAtencion (borrado l&oacute;gico: estado 'I')</span>
+    <span class="ann">@DeleteMapping</span>(<span class="str">"/{id}"</span>)
+    <span class="kwd">public</span> ResponseEntity&lt;Atencion&gt; <span class="fn">eliminarAtencion</span>(<span class="ann">@PathVariable</span> Integer id) {
+        <span class="kwd">return</span> atencionService.<span class="fn">eliminarAtencion</span>(id)
+                .<span class="fn">map</span>(ResponseEntity::ok)
+                .<span class="fn">orElse</span>(ResponseEntity.<span class="fn">notFound</span>().<span class="fn">build</span>());
+    }
+
+    <span class="cmt">//Pregunta 03: consulta con JOIN por fecha de atenci&oacute;n</span>
+    <span class="ann">@GetMapping</span>(<span class="str">"/consultar"</span>)
+    <span class="kwd">public</span> ResponseEntity&lt;List&lt;AtencionConsultaDTO&gt;&gt; <span class="fn">consultarPorFecha</span>(
+            <span class="ann">@RequestParam</span> <span class="ann">@DateTimeFormat</span>(iso = DateTimeFormat.ISO.<span class="fn">DATE</span>) LocalDate fecha) {
+        List&lt;AtencionConsultaDTO&gt; resultados = atencionService.<span class="fn">consultarPorFecha</span>(fecha);
+        <span class="kwd">if</span> (resultados.<span class="fn">isEmpty</span>()) {
+            <span class="kwd">return</span> ResponseEntity.<span class="fn">notFound</span>().<span class="fn">build</span>();
+        }
+        <span class="kwd">return</span> ResponseEntity.<span class="fn">ok</span>(resultados);
+    }
+
+}</pre>
+
+  <h4>Detalles del c&oacute;digo</h4>
+  <ul>
+    <li><code>@RequestMapping("/api/sejuro")</code> &rarr; base de TODOS los endpoints. <strong>Ojo con la barra inicial</strong>.</li>
+    <li><code>@GetMapping</code> &rarr; <code>GET /api/sejuro</code>: lista. Devuelve directamente la <code>List</code> (Spring la serializa y responde 200).</li>
+    <li><code>@GetMapping("/{id}")</code> + <code>@PathVariable</code> &rarr; <code>GET /api/sejuro/1</code>. <code>ResponseEntity</code> permite devolver 404 si no existe (<code>Optional</code> + <code>map</code>/<code>orElse</code>).</li>
+    <li><code>@PostMapping</code> + <code>@RequestBody</code> &rarr; <code>POST /api/sejuro</code>. Devuelve <strong>201 Created</strong> (m&aacute;s correcto que 200 para un registro nuevo).</li>
+    <li><code>@DeleteMapping("/{id}")</code> &rarr; <code>DELETE /api/sejuro/1</code>. Borrado l&oacute;gico: 200 con la atenci&oacute;n ya marcada <code>'I'</code>, o 404 si no existe.</li>
+    <li><code>@RequestParam</code> + <code>@DateTimeFormat(iso = ISO.DATE)</code> &rarr; <code>GET /api/sejuro/consultar?fecha=2026-08-01</code>. La anotaci&oacute;n le dice a Spring c&oacute;mo convertir el texto <code>2026-08-01</code> a <code>LocalDate</code>.</li>
+    <li>La Pregunta 03 devuelve <code>404</code> si la fecha no tiene resultados.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="postman">
+  <h2>12. Paso 9: Pruebas con Postman (los 5 endpoints)</h2>
+
+  <div class="postman"><strong>NO hay autenticaci&oacute;n</strong>
+    Este proyecto <strong>no tiene Spring Security</strong>, as&iacute; que <strong>no uses Basic Auth</strong> (a diferencia de ReplicaAntesT2).
+    Solo eliges el m&eacute;todo, pones la URL, y en los POST el body JSON.
+    Base URL: <code>http://localhost:8080</code>
+  </div>
+
+  <h3>Antes de probar</h3>
+  <ol>
+    <li>Levanta XAMPP (Apache + MySQL) y crea la base <code>BD2_Sejuro</code>.</li>
+    <li>Corre <code>CiberSaludApplication</code> (Hibernate crea las tablas).</li>
+    <li>Ejecuta los <strong>INSERT</strong> en phpMyAdmin (secci&oacute;n 3) para cargar tipo, paciente y atenci&oacute;n.</li>
+  </ol>
+
+  <h4>Paso A: Listar atenciones</h4>
+  <p><strong>GET</strong> &rarr; <code>http://localhost:8080/api/sejuro</code></p>
+  <p><strong>Resultado esperado:</strong> <code>200 OK</code> con las 3 atenciones del script. Cada una trae su <code>paciente</code> y su <code>tipo</code> embebidos.</p>
+  <pre>[ { "numAtencion": 1, "fechaAtencion": "2026-08-01", "paciente": { "idPaciente": 1, "nomPaciente": "Juan Perez" }, "tipo": { "codTipo": 1, "nomTipoAtencion": "Consulta General", "precio": 60.0 }, "estado": "A" }, ... ]</pre>
+
+  <h4>Paso B: Obtener una atenci&oacute;n por id</h4>
+  <p><strong>GET</strong> &rarr; <code>http://localhost:8080/api/sejuro/1</code></p>
+  <p><strong>Resultado esperado:</strong> <code>200 OK</code> con la atenci&oacute;n 1. Si no existe (ej. <code>/99</code>): <code>404 Not Found</code>.</p>
+
+  <h4>Paso C: Agregar una atenci&oacute;n con un paciente que YA existe</h4>
+  <p><strong>POST</strong> &rarr; <code>http://localhost:8080/api/sejuro</code></p>
+  <p>Pesta&ntilde;a <strong>Body</strong> &rarr; <code>raw</code> &rarr; tipo <code>JSON</code>:</p>
+  <pre>{
+  "fechaAtencion": "2026-08-05",
+  "tipo": { "codTipo": 1 },
+  "paciente": { "idPaciente": 2 }
+}</pre>
+  <p><strong>Resultado esperado:</strong> <code>201 Created</code> con la atenci&oacute;n nueva (numAtencion 4, estado <code>"A"</code>). Como el paciente <code>2</code> ya existe, se <strong>reutiliza</strong> (no se duplica).</p>
+  <div class="info-box"><strong>&iquest;Por qu&eacute; basta con el id?</strong>
+    Si el paciente existe, el service lo reemplaza por el registro de la base (<code>existente.get()</code>),
+    as&iacute; que el <code>nomPaciente</code> del body se ignora. El nombre solo es necesario cuando el paciente es <strong>nuevo</strong>
+    (Paso D): ah&iacute; se usa para registrarlo.
+  </div>
+
+  <h4>Paso D: Agregar una atenci&oacute;n con un paciente NUEVO (la regla del examen)</h4>
+  <p><strong>POST</strong> &rarr; <code>http://localhost:8080/api/sejuro</code></p>
+  <p>Body JSON (idPaciente que no existe, ej. <code>99</code>, o sin id):</p>
+  <pre>{
+  "fechaAtencion": "2026-08-06",
+  "tipo": { "codTipo": 2 },
+  "paciente": { "idPaciente": 99, "nomPaciente": "Luis Torres" }
+}</pre>
+  <p><strong>Resultado esperado:</strong> <code>201 Created</code>. El service ve que el paciente <code>99</code> no existe y lo <strong>registra primero</strong>; en la respuesta la atenci&oacute;n apunta a ese paciente nuevo. Verif&iacute;calo luego en <code>GET /api/sejuro</code> o en phpMyAdmin (tabla paciente ya tiene 4 filas).</p>
+
+  <div class="warn-box"><strong>&iquest;Qu&eacute; pasa si mando la atenci&oacute;n sin paciente?</strong>
+    El service lo tolera (el <code>if (paciente != null)</code> protege), pero la regla del examen es que el paciente debe existir o registrarse,
+    as&iacute; que siempre env&iacute;a el bloque <code>"paciente"</code> en el body.
+  </div>
+
+  <h4>Paso E: Eliminar una atenci&oacute;n (borrado l&oacute;gico)</h4>
+  <p><strong>DELETE</strong> &rarr; <code>http://localhost:8080/api/sejuro/1</code></p>
+  <p><strong>Resultado esperado:</strong> <code>200 OK</code> con la atenci&oacute;n 1 y <code>"estado": "I"</code> (inactivo). La fila <strong>NO se borra</strong>: solo cambia el estado.</p>
+  <p>Compr&aacute;balo: <code>GET /api/sejuro</code> sigue mostrando la atenci&oacute;n 1, pero ahora con <code>"estado": "I"</code>.</p>
+  <p>Si borras un id inexistente (ej. <code>/99</code>): <code>404 Not Found</code>.</p>
+
+  <h4>Paso F: Consulta con JOIN por fecha (Pregunta 03)</h4>
+  <p><strong>GET</strong> &rarr; <code>http://localhost:8080/api/sejuro/consultar?fecha=2026-08-01</code></p>
+  <p><strong>Resultado esperado:</strong> <code>200 OK</code> con un array de objetos que solo traen los 5 campos del DTO:</p>
+  <pre>[ { "numAtencion": 1, "fechaAtencion": "2026-08-01", "nomPaciente": "Juan Perez", "nomTipoAtencion": "Consulta General", "precio": 60.0 } ]</pre>
+  <p>Prueba otras fechas del script (<code>2026-08-02</code>, <code>2026-08-03</code>). Una fecha sin atenciones devuelve <code>404 Not Found</code>.</p>
+
+  <h3>Resumen de los endpoints</h3>
+  <table>
+    <tr><th>M&eacute;todo</th><th>URL</th><th>&iquest;Qu&eacute; hace?</th><th>Pregunta</th></tr>
+    <tr><td>GET</td><td><code>/api/sejuro</code></td><td>listarAtenciones</td><td>02</td></tr>
+    <tr><td>GET</td><td><code>/api/sejuro/{id}</code></td><td>obtenerAtencion</td><td>02</td></tr>
+    <tr><td>POST</td><td><code>/api/sejuro</code></td><td>agregarAtencion (registra paciente si no existe)</td><td>02</td></tr>
+    <tr><td>DELETE</td><td><code>/api/sejuro/{id}</code></td><td>eliminarAtencion (borrado l&oacute;gico, estado 'I')</td><td>02</td></tr>
+    <tr><td>GET</td><td><code>/api/sejuro/consultar?fecha=2026-08-01</code></td><td>consulta JOIN por fecha</td><td>03</td></tr>
+  </table>
+
+  <div class="info-box"><strong>En Postman:</strong> para POST usa <code>Body &rarr; raw &rarr; JSON</code> (Postman agrega el header <code>Content-Type: application/json</code> solo). Captura cada respuesta (pantallazo) como pide el examen.</div>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="p3-variantes">
+  <h2>13. &iquest;Y si en la Pregunta 3 hubiera elegido otro criterio?</h2>
+
+  <div class="info-box"><strong>La clave:</strong> la <strong>consulta JOIN y los 5 campos de salida son SIEMPRE los mismos</strong>, sin importar el criterio. El examen pide mostrar: n&uacute;mero, fecha de atenci&oacute;n, nombre del paciente, tipo de atenci&oacute;n y precio (el DTO <code>AtencionConsultaDTO</code>).</div>
+
+  <p>Lo &uacute;nico que cambia es el <code>WHERE</code> del <code>@Query</code>, el m&eacute;todo del repositorio, el m&eacute;todo del service y el par&aacute;metro del controller. Es decir, hay que tocar <strong>3 archivos</strong> + la URL de Postman. En el proyecto actual se eligi&oacute; <strong>fecha de atenci&oacute;n</strong>; aqu&iacute; muestro c&oacute;mo ser&iacute;a si se hubiera elegido <strong>tipo de atenci&oacute;n</strong> o <strong>nombre del paciente</strong>.</p>
+
+  <div class="warn-box"><strong>Regla del examen:</strong> solo debe quedar <strong>UN</strong> criterio activo (la Pregunta 03 pide "utilizando uno de los siguientes criterios").
+    No conviene tener <code>consultarPorFecha</code>, <code>consultarPorTipo</code> y <code>consultarPorPaciente</code> en la misma URL <code>/consultar</code>, porque Spring puede confundirse al decidir qu&eacute; m&eacute;todo atiende cada petici&oacute;n.
+    Se reemplaza el m&eacute;todo que se eligi&oacute;, o se usan sub-rutas distintas (<code>/consultar/por-fecha</code>, <code>/consultar/por-tipo</code>, <code>/consultar/por-paciente</code>).
+  </div>
+
+  <h3>13.1. Variante A: consulta por TIPO de atenci&oacute;n (<code>nomTipoAtencion</code>)</h3>
+
+  <h4>&iquest;Qu&eacute; hay que cambiar en cada archivo?</h4>
+  <p><strong>1) <code>AtencionRepository.java</code></strong> &mdash; cambiar el <code>WHERE</code> de fecha por <code>WHERE t.nomTipoAtencion = :tipo</code> (mismo <code>SELECT new ...DTO</code> y mismo <code>JOIN</code>):</p>
+  <pre>
+<span class="ann">@Query</span>(<span class="str">"SELECT new pe.cibertec.dto.AtencionConsultaDTO(a.numAtencion, a.fechaAtencion, p.nomPaciente, t.nomTipoAtencion, t.precio) "</span> +
+        <span class="str">"FROM Atencion a JOIN a.paciente p JOIN a.tipo t "</span> +
+        <span class="str">"WHERE t.nomTipoAtencion = :tipo"</span>)
+List&lt;AtencionConsultaDTO&gt; <span class="fn">consultarPorTipo</span>(<span class="ann">@Param</span>(<span class="str">"tipo"</span>) String tipo);</pre>
+  <div class="info-box"><strong>Opcional (b&uacute;squeda parcial):</strong> para que acepte "Consulta" y encuentre "Consulta General", se cambia el WHERE por:
+    <code style="display:inline-block; background:#0f172a; color:#60a5fa; padding:2px 8px; margin-top:4px;">WHERE LOWER(t.nomTipoAtencion) LIKE LOWER(concat('%', :tipo, '%'))</code>
+    (igual que el <code>buscarPorNombre</code> del proyecto del profesor).</div>
+
+  <p><strong>2) <code>AtencionService.java</code></strong> &mdash; nuevo m&eacute;todo que solo delega al repositorio:</p>
+  <pre>
+<span class="kwd">public</span> List&lt;AtencionConsultaDTO&gt; <span class="fn">consultarPorTipo</span>(String tipo) {
+    <span class="kwd">return</span> atencionRepository.<span class="fn">consultarPorTipo</span>(tipo);
+}</pre>
+
+  <p><strong>3) <code>AtencionController.java</code></strong> &mdash; el endpoint recibe <code>@RequestParam String tipo</code> (ya no es <code>LocalDate</code>, as&iacute; que <strong>sobra <code>@DateTimeFormat</code></strong>):</p>
+  <pre>
+<span class="ann">@GetMapping</span>(<span class="str">"/consultar"</span>)
+<span class="kwd">public</span> ResponseEntity&lt;List&lt;AtencionConsultaDTO&gt;&gt; <span class="fn">consultarPorTipo</span>(<span class="ann">@RequestParam</span> String tipo) {
+    List&lt;AtencionConsultaDTO&gt; resultados = atencionService.<span class="fn">consultarPorTipo</span>(tipo);
+    <span class="kwd">if</span> (resultados.<span class="fn">isEmpty</span>()) {
+        <span class="kwd">return</span> ResponseEntity.<span class="fn">notFound</span>().<span class="fn">build</span>();
+    }
+    <span class="kwd">return</span> ResponseEntity.<span class="fn">ok</span>(resultados);
+}</pre>
+
+  <h4>Prueba en Postman</h4>
+  <p><strong>GET</strong> &rarr; <code>http://localhost:8080/api/sejuro/consultar?tipo=Consulta%20General</code></p>
+  <p>Ojo con el <strong>espacio</strong>: en una URL se escribe como <code>%20</code> (Postman lo codifica solo si pegas el texto con espacio).</p>
+  <p><strong>Resultado esperado:</strong> <code>200 OK</code> con el array del DTO (solo atenciones cuyo tipo es "Consulta General"):</p>
+  <pre>[ { "numAtencion": 1, "fechaAtencion": "2026-08-01", "nomPaciente": "Juan Perez", "nomTipoAtencion": "Consulta General", "precio": 60.0 } ]</pre>
+  <p>Prueba con otros tipos del script (<code>?tipo=Emergencia</code> &rarr; atenci&oacute;n 2; <code>?tipo=Odontologia</code> &rarr; atenci&oacute;n 3). Un tipo sin atenciones devuelve <code>404</code>.</p>
+
+  <h3>13.2. Variante B: consulta por NOMBRE del paciente (<code>nomPaciente</code>)</h3>
+
+  <h4>&iquest;Qu&eacute; hay que cambiar en cada archivo?</h4>
+  <p><strong>1) <code>AtencionRepository.java</code></strong> &mdash; cambiar el <code>WHERE</code> de fecha por <code>WHERE p.nomPaciente = :nombre</code>:</p>
+  <pre>
+<span class="ann">@Query</span>(<span class="str">"SELECT new pe.cibertec.dto.AtencionConsultaDTO(a.numAtencion, a.fechaAtencion, p.nomPaciente, t.nomTipoAtencion, t.precio) "</span> +
+        <span class="str">"FROM Atencion a JOIN a.paciente p JOIN a.tipo t "</span> +
+        <span class="str">"WHERE p.nomPaciente = :nombre"</span>)
+List&lt;AtencionConsultaDTO&gt; <span class="fn">consultarPorPaciente</span>(<span class="ann">@Param</span>(<span class="str">"nombre"</span>) String nombre);</pre>
+
+  <p><strong>2) <code>AtencionService.java</code></strong>:</p>
+  <pre>
+<span class="kwd">public</span> List&lt;AtencionConsultaDTO&gt; <span class="fn">consultarPorPaciente</span>(String nombre) {
+    <span class="kwd">return</span> atencionRepository.<span class="fn">consultarPorPaciente</span>(nombre);
+}</pre>
+
+  <p><strong>3) <code>AtencionController.java</code></strong>:</p>
+  <pre>
+<span class="ann">@GetMapping</span>(<span class="str">"/consultar"</span>)
+<span class="kwd">public</span> ResponseEntity&lt;List&lt;AtencionConsultaDTO&gt;&gt; <span class="fn">consultarPorPaciente</span>(<span class="ann">@RequestParam</span> String nombre) {
+    List&lt;AtencionConsultaDTO&gt; resultados = atencionService.<span class="fn">consultarPorPaciente</span>(nombre);
+    <span class="kwd">if</span> (resultados.<span class="fn">isEmpty</span>()) {
+        <span class="kwd">return</span> ResponseEntity.<span class="fn">notFound</span>().<span class="fn">build</span>();
+    }
+    <span class="kwd">return</span> ResponseEntity.<span class="fn">ok</span>(resultados);
+}</pre>
+
+  <h4>Prueba en Postman</h4>
+  <p><strong>GET</strong> &rarr; <code>http://localhost:8080/api/sejuro/consultar?nombre=Juan%20Perez</code></p>
+  <p><strong>Resultado esperado:</strong> <code>200 OK</code> con el array del DTO (solo atenciones de "Juan Perez"):</p>
+  <pre>[ { "numAtencion": 1, "fechaAtencion": "2026-08-01", "nomPaciente": "Juan Perez", "nomTipoAtencion": "Consulta General", "precio": 60.0 } ]</pre>
+  <p>Prueba con otros pacientes del script (<code>?nombre=Maria%20Gomez</code>, <code>?nombre=Carlos%20Ruiz</code>). Un nombre sin atenciones devuelve <code>404</code>.</p>
+
+  <h3>13.3. Resumen r&aacute;pido de las 3 variantes</h3>
+  <table>
+    <tr><th>Criterio</th><th>Columna del WHERE</th><th>M&eacute;todo repositorio</th><th>Par&aacute;metro Postman</th><th>URL de prueba</th></tr>
+    <tr><td>Fecha</td><td><code>a.fechaAtencion</code></td><td><code>consultarPorFecha(LocalDate)</code></td><td><code>?fecha=2026-08-01</code></td><td><code>/api/sejuro/consultar</code></td></tr>
+    <tr><td>Tipo</td><td><code>t.nomTipoAtencion</code></td><td><code>consultarPorTipo(String)</code></td><td><code>?tipo=Consulta%20General</code></td><td><code>/api/sejuro/consultar</code></td></tr>
+    <tr><td>Paciente</td><td><code>p.nomPaciente</code></td><td><code>consultarPorPaciente(String)</code></td><td><code>?nombre=Juan%20Perez</code></td><td><code>/api/sejuro/consultar</code></td></tr>
+  </table>
+</div>
+
+<!-- ============================================================ -->
+<div class="section-card" id="resumen">
+  <h2>14. Resumen: orden de creaci&oacute;n, diferencias y comandos</h2>
+
+  <div class="summary-step"><strong>Paso 1:</strong> Levantar XAMPP (Apache + MySQL) y crear la base <code>BD2_Sejuro</code> en phpMyAdmin.</div>
+  <div class="summary-step"><strong>Paso 2:</strong> Proyecto Maven "pelado". <code>pom.xml</code> con parent Spring Boot 4.0.7 y dependencias: Web, Data JPA, Lombok, DevTools, MySQL 8.3.0. <strong>Sin Security</strong>. + <code>annotationProcessorPaths</code> para Lombok con JDK 24.</div>
+  <div class="summary-step"><strong>Paso 3:</strong> <code>application.properties</code>: puerto 8080, MySQL <code>localhost:3306/BD2_Sejuro</code>, <code>ddl-auto=create</code>, show-sql, batching.</div>
+  <div class="summary-step"><strong>Paso 4:</strong> Clase principal <code>CiberSaludApplication</code> en <code>pe.cibertec</code>.</div>
+  <div class="summary-step"><strong>Paso 5:</strong> Entidades: <code>Tipo</code> (codTipo, nomTipoAtencion, precio), <code>Paciente</code> (idPaciente, nomPaciente), <code>Atencion</code> (numAtencion, fechaAtencion, <code>@ManyToOne</code> paciente y tipo, estado).</div>
+  <div class="summary-step"><strong>Paso 6:</strong> Repositorios: <code>TipoRepository</code>, <code>PacienteRepository</code> (simples), <code>AtencionRepository</code> (con <code>@Query</code> + <code>SELECT new ...DTO</code> + JOIN).</div>
+  <div class="summary-step"><strong>Paso 7:</strong> DTO <code>AtencionConsultaDTO</code> con <code>@AllArgsConstructor</code> + <code>@NoArgsConstructor</code>.</div>
+  <div class="summary-step"><strong>Paso 8:</strong> <code>AtencionService</code> (constructor con <code>Alt + Insert</code>, m&eacute;todos a mano): listar, obtener, agregar (regla del paciente + estado 'A'), eliminar l&oacute;gico ('I'), consultar por fecha.</div>
+  <div class="summary-step"><strong>Paso 9:</strong> <code>AtencionController</code> con base <code>/api/sejuro</code> (5 endpoints).</div>
+  <div class="summary-step"><strong>Paso 10:</strong> Correr <code>CiberSaludApplication</code> y ejecutar los <strong>INSERT en phpMyAdmin</strong> (secci&oacute;n 3). Probar los 5 endpoints en Postman y capturar.</div>
+
+  <h3>Diferencias con los proyectos anteriores (ReplicaAntesT2 / el del profesor)</h3>
+  <table>
+    <tr><th>Aspecto</th><th>ReplicaAntesT2 / profesor</th><th>PruebaT2 (este examen)</th></tr>
+    <tr><td>Spring Security</td><td>S&iacute; (Basic Auth en Postman)</td><td><strong>No</strong> (sin login)</td></tr>
+    <tr><td>Paginaci&oacute;n</td><td>S&iacute; (Pageable/Page)</td><td><strong>No</strong></td></tr>
+    <tr><td>Capa de configuraci&oacute;n</td><td>S&iacute; (SecurityConfig, interceptor)</td><td><strong>No</strong></td></tr>
+    <tr><td>Base de datos</td><td><code>cibertec_demo</code></td><td><code>BD2_Sejuro</code></td></tr>
+    <tr><td>Puerto</td><td>8080 (r&eacute;plica) / 8081 (profesor)</td><td>8080</td></tr>
+    <tr><td>Datos de prueba</td><td>Insertados solo por Postman</td><td>Script <code>script-bd.sql</code> + <strong>INSERT ejecutados en phpMyAdmin</strong></td></tr>
+    <tr><td>Consulta especial</td><td>B&uacute;squedas LIKE / por estado</td><td><strong>JOIN</strong> con constructor expression (DTO)</td></tr>
+  </table>
+
+  <h3>Comandos &uacute;tiles</h3>
+  <table>
+    <tr><th>Comando Maven</th><th>&iquest;Qu&eacute; hace?</th></tr>
+    <tr><td><code>mvn clean compile</code></td><td>Limpia y compila (detecta errores de compilaci&oacute;n)</td></tr>
+    <tr><td><code>mvn spring-boot:run</code></td><td>Ejecuta la aplicaci&oacute;n desde consola (puerto 8080)</td></tr>
+    <tr><td><code>mvn clean package</code></td><td>Genera el JAR ejecutable en <code>target/</code></td></tr>
+  </table>
+
+  <h3>&iquest;Qu&eacute; podr&iacute;a preguntar el profe / qu&eacute; mejorar?</h3>
+  <ul>
+    <li><strong>&iquest;Por qu&eacute; el DELETE no borra?</strong> Porque es borrado l&oacute;gico: <code>findById</code> + <code>setEstado("I")</code> + <code>save</code>.</li>
+    <li><strong>&iquest;C&oacute;mo registras al paciente si no existe?</strong> Con <code>pacienteRepository.findById(...)</code> y, si no est&aacute;, <code>save</code>.</li>
+    <li><strong>&iquest;D&oacute;nde est&aacute; el JOIN?</strong> En <code>AtencionRepository.consultarPorFecha</code> con <code>@Query</code>.</li>
+    <li><strong>Mejoras opcionales:</strong> validar que llegue el <code>tipo</code>; mostrar "listar solo atenciones activas (<code>'A'</code>)"; validar estado con <code>@Valid</code>.</li>
+  </ul>
+
+  <p style="text-align:center; margin-top:48px; color:#94a3b8;">Gu&iacute;a generada a partir del proyecto PruebaT2 (CiberSalud). &iexcl;&Eacute;xito en la prueba!</p>
+</div>
+
+</div>
+</body>
+</html>
